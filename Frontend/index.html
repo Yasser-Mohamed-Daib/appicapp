@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="description" content="نظام إدارة السلامة المهنية للشركة العالمية للانتاج والتصنيع الزراعي - HSE Management System">
+    <meta name="keywords" content="السلامة المهنية, HSE, الصناعات الغذائية, حوادث العمل, تصاريح العمل">
+    <meta name="author" content="HSE Team">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="HSE Management System - نظام السلامة المهنية">
+    <meta property="og:description" content="نظام إدارة السلامة المهنية للشركة العالمية للانتاج والتصنيع الزراعي">
+    
+    <title>HSE Management System - نظام السلامة المهنية</title>
+    
+    <!-- تعطيل جميع رسائل Console -->
+    <script>
+        (function() {
+            'use strict';
+            // حفظ وظائف console الأصلية (في حالة الحاجة لها لاحقاً)
+            window._originalConsole = {
+                log: console.log,
+                error: console.error,
+                warn: console.warn,
+                info: console.info,
+                debug: console.debug,
+                trace: console.trace,
+                dir: console.dir,
+                dirxml: console.dirxml,
+                group: console.group,
+                groupCollapsed: console.groupCollapsed,
+                groupEnd: console.groupEnd,
+                time: console.time,
+                timeEnd: console.timeEnd,
+                assert: console.assert,
+                profile: console.profile
+            };
+            
+            // تعطيل جميع وظائف console
+            const noop = function() {};
+            console.log = noop;
+            console.error = noop;
+            console.warn = noop;
+            console.info = noop;
+            console.debug = noop;
+            console.trace = noop;
+            console.dir = noop;
+            console.dirxml = noop;
+            console.group = noop;
+            console.groupCollapsed = noop;
+            console.groupEnd = noop;
+            console.time = noop;
+            console.timeEnd = noop;
+            console.assert = noop;
+            console.profile = noop;
+            
+            // لتفعيل console مرة أخرى (إذا لزم الأمر)، استخدم:
+            // Object.assign(console, window._originalConsole);
+        })();
+    </script>
+    
+    <!-- Favicon - Company Logo -->
+    <!-- Default favicon (will be updated dynamically from company settings) -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-size='20' fill='white' font-family='Arial'%3EHSE%3C/text%3E%3C/svg%3E" id="favicon-32">
+    <link rel="icon" type="image/png" sizes="16x16" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%232563eb'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-size='10' fill='white' font-family='Arial'%3EHSE%3C/text%3E%3C/svg%3E" id="favicon-16">
+    <link rel="shortcut icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232563eb'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-size='20' fill='white' font-family='Arial'%3EHSE%3C/text%3E%3C/svg%3E" id="favicon-shortcut">
+    <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%232563eb'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-size='120' fill='white' font-family='Arial'%3EHSE%3C/text%3E%3C/svg%3E" id="favicon-apple">
+    <!-- Script to update favicon dynamically from company logo -->
+    <script>
+        // Function to update favicon from company logo
+        function updateFaviconFromCompanyLogo(logoUrl) {
+            if (!logoUrl) return;
+            
+            try {
+                // Create a canvas to convert the logo to favicon sizes
+                const img = new Image();
+                img.crossOrigin = 'anonymous';
+                
+                img.onload = function() {
+                    // Create canvas for different sizes
+                    const sizes = [
+                        { size: 32, id: 'favicon-32' },
+                        { size: 16, id: 'favicon-16' },
+                        { size: 180, id: 'favicon-apple' }
+                    ];
+                    
+                    sizes.forEach(({ size, id }) => {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = size;
+                        canvas.height = size;
+                        const ctx = canvas.getContext('2d');
+                        
+                        // Draw the logo on canvas
+                        ctx.drawImage(img, 0, 0, size, size);
+                        
+                        // Convert to data URL
+                        const dataUrl = canvas.toDataURL('image/png');
+                        
+                        // Update the favicon link
+                        let link = document.getElementById(id);
+                        if (!link) {
+                            link = document.createElement('link');
+                            link.id = id;
+                            if (id === 'favicon-apple') {
+                                link.rel = 'apple-touch-icon';
+                                link.setAttribute('sizes', size + 'x' + size);
+                            } else if (id === 'favicon-shortcut') {
+                                link.rel = 'shortcut icon';
+                            } else {
+                                link.rel = 'icon';
+                                link.type = 'image/png';
+                                link.setAttribute('sizes', size + 'x' + size);
+                            }
+                            document.head.appendChild(link);
+                        }
+                        
+                        link.href = dataUrl;
+                    });
+                    
+                    // Update shortcut icon (use 32x32 size)
+                    let shortcutLink = document.getElementById('favicon-shortcut');
+                    if (!shortcutLink) {
+                        shortcutLink = document.createElement('link');
+                        shortcutLink.id = 'favicon-shortcut';
+                        shortcutLink.rel = 'shortcut icon';
+                        document.head.appendChild(shortcutLink);
+                    }
+                    // Get the 32x32 data URL
+                    const size32Canvas = document.createElement('canvas');
+                    size32Canvas.width = 32;
+                    size32Canvas.height = 32;
+                    const size32Ctx = size32Canvas.getContext('2d');
+                    size32Ctx.drawImage(img, 0, 0, 32, 32);
+                    shortcutLink.href = size32Canvas.toDataURL('image/png');
+                };
+                
+                img.onerror = function() {
+                    console.warn('Failed to load company logo for favicon');
+                };
+                
+                img.src = logoUrl;
+            } catch (error) {
+                console.warn('Error updating favicon:', error);
+            }
+        }
+        
+        // Update favicon when page loads if company logo exists in localStorage
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLogo = localStorage.getItem('company_logo');
+            if (savedLogo) {
+                updateFaviconFromCompanyLogo(savedLogo);
+            }
+        });
+        
+        // Listen for changes to company logo in localStorage
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'company_logo') {
+                updateFaviconFromCompanyLogo(e.newValue);
+            }
+        });
+        
+        // Also listen for custom events (for same-window updates)
+        window.addEventListener('companyLogoUpdated', function(e) {
+            if (e.detail && e.detail.logoUrl) {
+                updateFaviconFromCompanyLogo(e.detail.logoUrl);
+            }
+        });
+        
+        // معالجة أخطاء إضافات المتصفح (مثل Google Translate)
+        // هذا يمنع أخطاء إضافات المتصفح من التأثير على التطبيق
+        window.addEventListener('error', function(e) {
+            // تجاهل أخطاء إضافات المتصفح
+            if (e.filename && (
+                e.filename.includes('translator.js') ||
+                e.filename.includes('translate_http.js') ||
+                e.filename.includes('content_script.js') ||
+                e.filename.includes('extension://') ||
+                e.filename.includes('chrome-extension://') ||
+                e.filename.includes('moz-extension://') ||
+                e.filename.includes('safari-extension://')
+            )) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }
+            
+            // تجاهل أخطاء محددة من إضافات المتصفح
+            if (e.message && (
+                e.message.includes("can't access property") ||
+                e.message.includes("Cannot read property 'style'") ||
+                e.message.includes("Cannot read properties of null") ||
+                e.message.includes("getElementById(...) is null")
+            ) && e.filename && (
+                e.filename.includes('translator') ||
+                e.filename.includes('translate') ||
+                e.filename.includes('extension')
+            )) {
+                e.preventDefault();
+                e.stopPropagation();
+                return false;
+            }
+        }, true);
+        
+        // معالجة أخطاء Promise غير المعالجة من إضافات المتصفح
+        window.addEventListener('unhandledrejection', function(e) {
+            if (e.reason && (
+                String(e.reason).includes('translator') ||
+                String(e.reason).includes('translate') ||
+                String(e.reason).includes('extension') ||
+                String(e.reason).includes("can't access property") ||
+                String(e.reason).includes("Cannot read property")
+            )) {
+                e.preventDefault();
+            }
+        });
+    </script>
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <!-- Tailwind CSS -->
+    <!-- Note: Using CDN for development. For production, install Tailwind as PostCSS plugin -->
+    <!-- Production: npm install -D tailwindcss postcss autoprefixer && npx tailwindcss init -->
+    <!-- Suppress CDN warning in console -->
+    <script>
+        // Suppress Tailwind CDN warning
+        const originalWarn = console.warn;
+        console.warn = function(...args) {
+            // تجاهل تحذيرات Tailwind CDN
+            if (args[0] && typeof args[0] === 'string' && args[0].includes('cdn.tailwindcss.com')) {
+                return;
+            }
+            // تجاهل تحذيرات Font Awesome Glyph bbox (غير حرجة)
+            if (args[0] && typeof args[0] === 'string' && (
+                args[0].includes('Glyph bbox') ||
+                args[0].includes('downloadable font') ||
+                args[0].includes('fa-brands-400')
+            )) {
+                return;
+            }
+            // تجاهل أخطاء تحميل الخطوط (غير حرجة - سيتم استخدام الخطوط الاحتياطية)
+            if (args[0] && typeof args[0] === 'string' && (
+                args[0].includes('.woff2') ||
+                args[0].includes('Failed to load resource') ||
+                args[0].includes('net::ERR_FAILED') ||
+                args[0].includes('font') && args[0].includes('error')
+            )) {
+                return;
+            }
+            originalWarn.apply(console, args);
+        };
+        
+        // Handle Chrome extension runtime.lastError - Enhanced version
+        (function() {
+            'use strict';
+            
+            // قمع أخطاء Chrome Extensions بشكل شامل ومبكر
+            if (typeof chrome !== 'undefined' && chrome.runtime) {
+                try {
+                    // إعادة تعريف chrome.runtime.lastError لمنع الأخطاء
+                    let lastErrorValue = null;
+                    const originalLastError = chrome.runtime.lastError;
+                    
+                    Object.defineProperty(chrome.runtime, 'lastError', {
+                        get: function() {
+                            try {
+                                const error = originalLastError;
+                                if (error && error.message) {
+                                    const msg = String(error.message || '').toLowerCase();
+                                    if (msg.includes('message port closed') ||
+                                        msg.includes('message channel closed') ||
+                                        msg.includes('asynchronous response') ||
+                                        msg.includes('receiving end does not exist') ||
+                                        msg.includes('could not establish connection') ||
+                                        msg.includes('extension context invalidated') ||
+                                        msg.includes('the message port closed before a response was received')) {
+                                        return null; // تجاهل هذه الأخطاء
+                                    }
+                                }
+                                return error;
+                            } catch (e) {
+                                return null;
+                            }
+                        },
+                        set: function(value) {
+                            lastErrorValue = value;
+                        },
+                        configurable: true,
+                        enumerable: true
+                    });
+                } catch (e) {
+                    // إذا فشل إعادة التعريف، نتجاهل
+                }
+                
+                // قمع أخطاء runtime.lastError في console.error
+                const originalError = console.error;
+                console.error = function(...args) {
+                    if (args.length > 0) {
+                        const firstArg = String(args[0] || '');
+                        const allArgs = args.map(arg => {
+                            if (typeof arg === 'object' && arg !== null) {
+                                try {
+                                    return JSON.stringify(arg);
+                                } catch (e) {
+                                    return String(arg);
+                                }
+                            }
+                            return String(arg || '');
+                        }).join(' ').toLowerCase();
+                        
+                        const firstArgLower = firstArg.toLowerCase();
+                        
+                        if (firstArgLower.includes('unchecked runtime.lasterror') ||
+                            firstArgLower.includes('runtime.lasterror') ||
+                            firstArgLower.includes('message port closed') ||
+                            firstArgLower.includes('message channel closed') ||
+                            firstArgLower.includes('asynchronous response') ||
+                            firstArgLower.includes('receiving end does not exist') ||
+                            firstArgLower.includes('translator.js') ||
+                            firstArgLower.includes('translate_http.js') ||
+                            firstArgLower.includes('can\'t access property') ||
+                            firstArgLower.includes('cannot read property') ||
+                            firstArgLower.includes('getelementbyid(...) is null') ||
+                            allArgs.includes('translator.js') ||
+                            allArgs.includes('translator') ||
+                            allArgs.includes('translate_http.js') ||
+                            firstArgLower.includes('could not establish connection') ||
+                            firstArgLower.includes('the message port closed before a response was received') ||
+                            allArgs.includes('unchecked runtime.lasterror') ||
+                            allArgs.includes('runtime.lasterror') ||
+                            allArgs.includes('message port closed') ||
+                            allArgs.includes('message channel closed') ||
+                            allArgs.includes('asynchronous response') ||
+                            allArgs.includes('the message port closed before a response was received')) {
+                            return; // تجاهل هذه الأخطاء
+                        }
+                    }
+                    originalError.apply(console, args);
+                };
+                
+                // قمع أخطاء runtime.lastError في console.warn أيضاً
+                const originalWarn = console.warn;
+                console.warn = function(...args) {
+                    if (args.length > 0) {
+                        const firstArg = String(args[0] || '').toLowerCase();
+                        const allArgs = args.map(arg => String(arg || '')).join(' ').toLowerCase();
+                        
+                        if (firstArg.includes('unchecked runtime.lasterror') ||
+                            firstArg.includes('runtime.lasterror') ||
+                            firstArg.includes('message port closed') ||
+                            firstArg.includes('the message port closed before a response was received') ||
+                            allArgs.includes('unchecked runtime.lasterror') ||
+                            allArgs.includes('runtime.lasterror') ||
+                            allArgs.includes('message port closed') ||
+                            allArgs.includes('the message port closed before a response was received')) {
+                            return; // تجاهل هذه الأخطاء
+                        }
+                    }
+                    originalWarn.apply(console, args);
+                };
+            }
+        })();
+        
+        // Suppress source map loading errors and CSP violations - Enhanced version
+        window.addEventListener('error', function(e) {
+            if (e.message) {
+                const msgLower = String(e.message || '').toLowerCase();
+                if (msgLower.includes('.map') || 
+                    msgLower.includes('sourcemap') ||
+                    msgLower.includes('content security policy') ||
+                    msgLower.includes('frame-ancestors') ||
+                    msgLower.includes('unchecked runtime.lasterror') ||
+                    msgLower.includes('runtime.lasterror') ||
+                    msgLower.includes('message port closed') ||
+                    msgLower.includes('message channel closed') ||
+                    msgLower.includes('asynchronous response') ||
+                    msgLower.includes('receiving end does not exist') ||
+                    msgLower.includes('could not establish connection') ||
+                    msgLower.includes('the message port closed before a response was received')) {
+                    e.preventDefault();
+                    return false;
+                }
+            }
+        }, true);
+        
+        // Suppress unhandled promise rejections from Chrome Extensions - Enhanced version
+        // Suppress font loading errors
+        window.addEventListener('error', function(event) {
+            if (event.target && (
+                event.target.tagName === 'LINK' && event.target.rel === 'stylesheet' ||
+                (event.target.tagName === 'LINK' && event.target.href && event.target.href.includes('font')) ||
+                (event.filename && event.filename.includes('.woff2'))
+            )) {
+                // Font loading errors are non-critical - fallback fonts will be used
+                event.preventDefault();
+                return false;
+            }
+        }, true);
+        
+        window.addEventListener('unhandledrejection', function(event) {
+            const reason = event.reason;
+            if (reason) {
+                let reasonStr = '';
+                if (typeof reason === 'string') {
+                    reasonStr = reason.toLowerCase();
+                } else if (reason.message) {
+                    reasonStr = String(reason.message || '').toLowerCase();
+                } else {
+                    try {
+                        reasonStr = JSON.stringify(reason).toLowerCase();
+                    } catch (e) {
+                        reasonStr = String(reason).toLowerCase();
+                    }
+                }
+                
+                if (reasonStr.includes('unchecked runtime.lasterror') ||
+                    reasonStr.includes('runtime.lasterror') ||
+                    reasonStr.includes('message port closed') ||
+                    reasonStr.includes('message channel closed') ||
+                    reasonStr.includes('asynchronous response') ||
+                    reasonStr.includes('receiving end does not exist') ||
+                    reasonStr.includes('could not establish connection') ||
+                    reasonStr.includes('the message port closed before a response was received') ||
+                    reasonStr.includes('woff2') ||
+                    (reasonStr.includes('font') && reasonStr.includes('failed'))) {
+                    event.preventDefault();
+                    return false;
+                }
+            }
+        });
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" 
+          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" 
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- SheetJS for Excel import -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <!-- jsPDF for PDF export (optional, using HTML print instead) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    
+    <!-- QR Code Generator -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+    <!-- QR Code Scanner -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+    
+    <!-- PWA Support -->
+    <link rel="manifest" href="manifest.json" onerror="console.warn('⚠️ Failed to load manifest.json (CORS issue when opening from file://)')">
+    <meta name="theme-color" content="#3B82F6">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    
+    <!-- Content Security Policy -->
+    <!-- ملاحظة: frame-ancestors لا يعمل في <meta> tag، يجب إضافته في HTTP headers من الخادم -->
+    <meta http-equiv="Content-Security-Policy" 
+          content="default-src 'self'; 
+                   script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; 
+                   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; 
+                   font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; 
+                   img-src 'self' data: https:; 
+                   connect-src 'self' https://script.google.com https://*.googleusercontent.com https://*.googleapis.com https://graph.microsoft.com https://login.microsoftonline.com https://oauth2.googleapis.com https://api.ipify.org https://cdnjs.cloudflare.com https://cdn.jsdelivr.net;
+                   base-uri 'self';
+                   form-action 'self';">
+</head>
+<body class="font-cairo bg-gray-50" data-theme="light">
+    <script>
+        // تطبيق الوضع الليلي فوراً قبل تحميل DOM لمنع الوميض
+        (function() {
+            try {
+                const savedTheme = localStorage.getItem('theme') || 'light';
+                document.documentElement.setAttribute('data-theme', savedTheme);
+                document.body.setAttribute('data-theme', savedTheme);
+            } catch(e) {
+                // تجاهل الأخطاء في حالة عدم توفر localStorage
+            }
+        })();
+    </script>
+    
+    <!-- Login Screen -->
+    <div id="login-screen" class="login-screen" role="main" aria-label="شاشة تسجيل الدخول">
+        <div class="login-container">
+            <div class="login-card" role="article">
+                <!-- Logo -->
+                <header class="text-center mb-8">
+                    <div class="logo-wrapper mb-4" aria-hidden="true">
+                        <img id="company-logo" src="" alt="شعار الشركة" style="max-width: 180px; max-height: 120px; display: none; margin: 0 auto; border-radius: 8px; object-fit: contain; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <i id="default-logo-icon" class="fas fa-shield-alt text-6xl text-blue-600"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold text-gray-800 mb-2" id="login-title">نظام إدارة السلامة والصحة المهنية</h1>
+                    <p class="text-sm font-semibold text-blue-600 mt-1" id="login-company-name">الشركة العالمية للانتاج والتصنيع الزراعي</p>
+                    <p class="text-xs font-semibold text-gray-500 mt-1" id="login-company-secondary-name" style="display: none;"></p>
+                </header>
+
+                <!-- Login Form -->
+                <form id="login-form" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fas fa-envelope ml-2"></i>
+                            البريد الإلكتروني
+                        </label>
+                        <input 
+                            type="email" 
+                            id="username" 
+                            name="username" 
+                            required
+                            class="form-input"
+                            placeholder="example@americana.com"
+                            autocomplete="username"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            <i class="fas fa-lock ml-2"></i>
+                            كلمة المرور
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                required
+                                class="form-input"
+                                placeholder="••••••••"
+                                autocomplete="current-password"
+                            >
+                            <button 
+                                type="button" 
+                                id="password-toggle-btn"
+                                class="password-toggle-btn"
+                                aria-label="إظهار/إخفاء كلمة المرور"
+                                title="إظهار/إخفاء كلمة المرور"
+                            >
+                                <i class="fas fa-eye" id="password-toggle-icon" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" name="remember" id="remember-me" class="rounded border-gray-300 text-blue-600" aria-label="تذكرني">
+                            <span class="mr-2 text-sm text-gray-700">تذكرني</span>
+                        </label>
+                        <a href="#" id="forgot-password-link" class="text-sm text-blue-600 hover:text-blue-800" aria-label="نسيت كلمة المرور">نسيت كلمة المرور؟</a>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full" aria-label="تسجيل الدخول">
+                        <i class="fas fa-sign-in-alt ml-2" aria-hidden="true"></i>
+                        تسجيل الدخول
+                    </button>
+
+                    <button type="button" id="help-btn" class="btn-secondary w-full mt-3" aria-label="مساعدة">
+                        <i class="fas fa-question-circle ml-2" aria-hidden="true"></i>
+                        مساعدة / Help
+                    </button>
+
+                    <div id="login-error-contact" class="login-error-contact" style="display: none;">
+                        <p class="text-xs text-gray-500 text-center mt-4">
+                            في حالة وجود أي مشكلة، يُرجى التواصل مع مدير النظام على البريد التالي:<br>
+                            <a href="mailto:Yasser.diab@icapp.com.eg" class="text-blue-500 hover:text-blue-700 hover:underline">Yasser.diab@icapp.com.eg</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="main-app" class="main-app" style="display: none;">
+        <div id="sidebar-overlay" class="sidebar-overlay" aria-hidden="true"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" role="complementary" aria-label="القائمة الجانبية">
+            <!-- User Profile -->
+            <div class="user-profile" role="region" aria-label="معلومات المستخدم">
+                <div class="user-avatar" aria-hidden="true" style="position: relative; overflow: hidden;">
+                    <img id="user-profile-photo" src="" alt="صورة المستخدم" style="width: 100%; height: 100%; object-fit: cover; display: none; border-radius: 50%;">
+                    <i id="user-profile-icon" class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <h3 class="user-name" id="userDisplayName">المستخدم</h3>
+                    <p class="user-email" id="adminEmail">user@example.com</p>
+                </div>
+            </div>
+
+            <!-- Theme Toggle -->
+            <button id="theme-toggle" class="theme-toggle" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي">
+                <i class="fas fa-moon" id="theme-icon"></i>
+                <span id="theme-text" style="display: none;">الوضع الليلي</span>
+            </button>
+
+            <!-- Notifications Badge -->
+            <button id="notifications-btn" class="notifications-btn" aria-label="الإشعارات" title="الإشعارات">
+                <i class="fas fa-bell"></i>
+                <span id="notifications-badge" class="notifications-badge" style="display: none;">0</span>
+            </button>
+
+            <!-- Language Switcher -->
+            <div class="language-switcher mb-4 p-3 bg-gray-100 rounded-lg">
+                <button id="language-toggle" class="w-full flex items-center justify-between p-2 hover:bg-gray-200 rounded transition-colors">
+                    <span class="flex items-center gap-2">
+                        <i class="fas fa-globe"></i>
+                        <span id="current-lang-text">العربية</span>
+                    </span>
+                    <i class="fas fa-exchange-alt"></i>
+                </button>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="navigation" role="navigation" aria-label="القائمة الرئيسية">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard" role="menuitem" aria-current="page">
+                    <i class="fas fa-chart-pie" aria-hidden="true"></i>
+                    <span data-i18n="nav.dashboard">لوحة التحكم</span>
+                </a>
+                <a href="#users" class="nav-item" data-section="users" role="menuitem">
+                    <i class="fas fa-users" aria-hidden="true"></i>
+                    <span data-i18n="nav.users">المستخدمين</span>
+                </a>
+                <a href="#user-tasks" class="nav-item" data-section="user-tasks" role="menuitem">
+                    <i class="fas fa-tasks" aria-hidden="true"></i>
+                    <span>مهام المستخدمين</span>
+                </a>
+                <a href="#employees" class="nav-item" data-section="employees" role="menuitem">
+                    <i class="fas fa-user-tie" aria-hidden="true"></i>
+                    <span data-i18n="nav.employees">قاعدة بيانات الموظفين</span>
+                </a>
+                <a href="#incidents" class="nav-item" data-section="incidents" role="menuitem">
+                    <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                    <span data-i18n="nav.incidents">الحوادث</span>
+                </a>
+                <a href="#nearmiss" class="nav-item" data-section="nearmiss" role="menuitem">
+                    <i class="fas fa-eye" aria-hidden="true"></i>
+                    <span data-i18n="nav.nearmiss">الحوادث الوشيكة</span>
+                </a>
+                <a href="#ptw" class="nav-item" data-section="ptw" role="menuitem">
+                    <i class="fas fa-file-alt" aria-hidden="true"></i>
+                    <span data-i18n="nav.ptw">تصاريح العمل</span>
+                </a>
+                <a href="#training" class="nav-item" data-section="training" role="menuitem">
+                    <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                    <span data-i18n="nav.training">التدريب</span>
+                </a>
+                <a href="#clinic" class="nav-item" data-section="clinic" role="menuitem">
+                    <i class="fas fa-hospital" aria-hidden="true"></i>
+                    <span data-i18n="nav.clinic">العيادة الطبية</span>
+                </a>
+                <a href="#fire-equipment" class="nav-item" data-section="fire-equipment" role="menuitem">
+                    <i class="fas fa-fire-extinguisher" aria-hidden="true"></i>
+                    <span data-i18n="nav.fire">فحص معدات الحريق</span>
+                </a>
+                <a href="#periodic-inspections" class="nav-item" data-section="periodic-inspections" role="menuitem">
+                    <i class="fas fa-calendar-check" aria-hidden="true"></i>
+                    <span>الفحوصات الدورية</span>
+                </a>
+                <a href="#ppe" class="nav-item" data-section="ppe" role="menuitem">
+                    <i class="fas fa-hard-hat" aria-hidden="true"></i>
+                    <span data-i18n="nav.ppe">مهمات الوقاية</span>
+                </a>
+                <a href="#violations" class="nav-item" data-section="violations" role="menuitem">
+                    <i class="fas fa-exclamation-circle" aria-hidden="true"></i>
+                    <span data-i18n="nav.violations">المخالفات</span>
+                </a>
+                <a href="#contractors" class="nav-item" data-section="contractors" role="menuitem">
+                    <i class="fas fa-users-cog" aria-hidden="true"></i>
+                    <span data-i18n="nav.contractors">المقاولين</span>
+                </a>
+                <a href="#behavior-monitoring" class="nav-item" data-section="behavior-monitoring" role="menuitem">
+                    <i class="fas fa-user-check" aria-hidden="true"></i>
+                    <span data-i18n="nav.behavior">مراقبة التصرفات</span>
+                </a>
+                <a href="#chemical-safety" class="nav-item" data-section="chemical-safety" role="menuitem">
+                    <i class="fas fa-flask" aria-hidden="true"></i>
+                    <span data-i18n="nav.chemical">المواد الكيميائية</span>
+                </a>
+                <a href="#daily-observations" class="nav-item" data-section="daily-observations" role="menuitem">
+                    <i class="fas fa-clipboard-check" aria-hidden="true"></i>
+                    <span data-i18n="nav.observations">الملاحظات اليومية</span>
+                </a>
+                <a href="#iso" class="nav-item" data-section="iso" role="menuitem">
+                    <i class="fas fa-certificate" aria-hidden="true"></i>
+                    <span data-i18n="nav.iso">نظام ISO</span>
+                </a>
+                <a href="#emergency" class="nav-item" data-section="emergency" role="menuitem">
+                    <i class="fas fa-bell" aria-hidden="true"></i>
+                    <span data-i18n="nav.emergency">تنبيهات الطوارئ</span>
+                </a>
+                <a href="#risk-assessment" class="nav-item" data-section="risk-assessment" role="menuitem">
+                    <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                    <span data-i18n="nav.risk">تقييم المخاطر</span>
+                </a>
+                <a href="#sop-jha" class="nav-item" data-section="sop-jha" role="menuitem">
+                    <i class="fas fa-file-contract" aria-hidden="true"></i>
+                    <span data-i18n="nav.sop">تعليمات السلامة SOP-JHA</span>
+                </a>
+                <a href="#legal-documents" class="nav-item" data-section="legal-documents" role="menuitem">
+                    <i class="fas fa-gavel" aria-hidden="true"></i>
+                    <span data-i18n="nav.legal">المستندات القانونية</span>
+                </a>
+                <a href="#sustainability" class="nav-item" data-section="sustainability" role="menuitem">
+                    <i class="fas fa-leaf" aria-hidden="true"></i>
+                    <span data-i18n="nav.sustainability">الاستدامة البيئية</span>
+                </a>
+                <a href="#safety-budget" class="nav-item" data-section="safety-budget" role="menuitem">
+                    <i class="fas fa-wallet" aria-hidden="true"></i>
+                    <span data-i18n="nav.safetyBudget">ميزانية السلامة</span>
+                </a>
+                <a href="#safety-performance-kpis" class="nav-item" data-section="safety-performance-kpis" role="menuitem">
+                    <i class="fas fa-gauge-high" aria-hidden="true"></i>
+                    <span data-i18n="nav.safetyKPIs">مؤشرات الأداء للسلامة</span>
+                </a>
+                <a href="#safety-health-management" class="nav-item" data-section="safety-health-management" role="menuitem">
+                    <i class="fas fa-user-shield" aria-hidden="true"></i>
+                    <span>إدارة السلامة والصحة</span>
+                </a>
+                <a href="#action-tracking" class="nav-item" data-section="action-tracking" role="menuitem">
+                    <i class="fas fa-clipboard-list" aria-hidden="true"></i>
+                    <span data-i18n="nav.actionTracking">سجل متابعة الإجراءات</span>
+                </a>
+                <a href="#ai-assistant" class="nav-item" data-section="ai-assistant" role="menuitem">
+                    <i class="fas fa-robot" aria-hidden="true"></i>
+                    <span data-i18n="nav.aiAssistant">مساعد الذكاء الاصطناعي</span>
+                </a>
+                <a href="#settings" class="nav-item" data-section="settings" role="menuitem">
+                    <i class="fas fa-cog" aria-hidden="true"></i>
+                    <span data-i18n="nav.settings">الإعدادات</span>
+                </a>
+            </nav>
+
+            <!-- Logout Button -->
+            <button id="logout-btn" class="logout-btn" aria-label="تسجيل الخروج">
+                <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                <span data-i18n="nav.logout">تسجيل الخروج</span>
+            </button>
+        </aside>
+
+        <div class="app-shell">
+            <header class="mobile-topbar" role="banner">
+                <button id="sidebar-toggle" class="sidebar-toggle" aria-label="فتح القائمة الرئيسية" title="القائمة" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i>
+                </button>
+                <div class="mobile-topbar-title">
+                    <span id="mobile-company-name">نظام السلامة المهنية</span>
+                    <small id="mobile-user-name" class="mobile-user-name"></small>
+                </div>
+                <div class="mobile-topbar-actions">
+                    <button id="mobile-theme-toggle" class="mobile-icon-btn" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">
+                        <i class="fas fa-moon" id="mobile-theme-icon" aria-hidden="true"></i>
+                    </button>
+                    <button id="mobile-notifications-btn" class="mobile-icon-btn" aria-label="الإشعارات" title="الإشعارات">
+                        <i class="fas fa-bell" aria-hidden="true"></i>
+                        <span id="mobile-notifications-badge" class="mobile-badge" style="display: none;">0</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+            <!-- Company Logo Header -->
+            <div id="company-logo-header" class="company-logo-header" style="display: none; position: fixed; top: 0; right: var(--sidebar-width); left: 0; height: 70px; background: var(--card-bg); border-bottom: 2px solid var(--border-color); z-index: 40; padding: 10px 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: space-between; transition: background-color 0.3s ease;">
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <img id="header-company-logo" src="" alt="شعار الشركة" style="max-height: 50px; max-width: 150px; object-fit: contain; display: none;">
+                    <div id="header-company-text-group" style="display: flex; flex-direction: column; gap: 4px;">
+                        <span id="header-company-name-text" class="header-company-name" style="font-weight: 600; font-size: 1rem; color: var(--text-primary); display: none;"></span>
+                        <span id="header-company-secondary-text" class="header-company-name" style="font-weight: 600; font-size: 0.95rem; color: var(--text-primary); display: none;"></span>
+                    </div>
+                </div>
+                <div style="flex: 1;"></div>
+                <!-- Header Actions: Theme Toggle & Notifications -->
+                <div class="header-actions" style="display: flex; align-items: center; gap: 10px;">
+                    <button id="header-theme-toggle" class="header-theme-toggle" aria-label="تبديل الوضع الليلي" title="تبديل الوضع الليلي" style="display: none;">
+                        <i class="fas fa-moon" id="header-theme-icon"></i>
+                    </button>
+                    <button id="header-notifications-btn" class="header-notifications-btn" aria-label="الإشعارات" title="الإشعارات" style="display: none; position: relative;">
+                        <i class="fas fa-bell"></i>
+                        <span id="header-notifications-badge" class="header-notifications-badge" style="display: none;">0</span>
+                    </button>
+                </div>
+            </div>
+            
+                <!-- Dashboard Section -->
+            <section id="dashboard-section" class="section active" role="region" aria-labelledby="dashboard-title">
+                <header class="section-header">
+                    <h1 id="dashboard-title" class="section-title">
+                        <i class="fas fa-tachometer-alt ml-3" aria-hidden="true"></i>
+                        لوحة التحكم
+                    </h1>
+                    <p class="section-subtitle">نظرة عامة على أنشطة السلامة المهنية</p>
+                </header>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid" role="group" aria-label="مؤشرات الأداء الرئيسية">
+                    <div class="kpi-card kpi-danger" role="article">
+                        <div class="kpi-icon" aria-hidden="true">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3 class="kpi-label">إجمالي الحوادث</h3>
+                            <p class="kpi-value" id="total-incidents" aria-live="polite">0</p>
+                            <p class="kpi-description">هذا الشهر</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card kpi-success" role="article">
+                        <div class="kpi-icon" aria-hidden="true">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3 class="kpi-label">المستخدمين النشطين</h3>
+                            <p class="kpi-value" id="active-users" aria-live="polite">0</p>
+                            <p class="kpi-description">مستخدم مسجل</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card kpi-info" role="article" style="grid-column: span 2; min-height: 180px;">
+                        <div class="kpi-icon" aria-hidden="true">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="kpi-content" style="flex: 1; width: 100%;">
+                            <h3 class="kpi-label" style="margin-bottom: 16px; font-size: 18px;">تصاريح العمل</h3>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 12px;">
+                                <div style="text-align: center; padding: 16px; background: rgba(59, 130, 246, 0.1); border-radius: 8px; border: 2px solid rgba(59, 130, 246, 0.2);">
+                                    <p style="font-size: 13px; color: #6b7280; margin-bottom: 10px; font-weight: 600;">تصريح مفتوح</p>
+                                    <p class="kpi-value" id="open-ptw-count" aria-live="polite" style="font-size: 32px; font-weight: bold; color: #3b82f6; margin: 0; line-height: 1.2;">0</p>
+                                </div>
+                                <div style="text-align: center; padding: 16px; background: rgba(34, 197, 94, 0.1); border-radius: 8px; border: 2px solid rgba(34, 197, 94, 0.2);">
+                                    <p style="font-size: 13px; color: #6b7280; margin-bottom: 10px; font-weight: 600;">تصريح مغلق</p>
+                                    <p class="kpi-value" id="closed-ptw-count" aria-live="polite" style="font-size: 32px; font-weight: bold; color: #22c55e; margin: 0; line-height: 1.2;">0</p>
+                                </div>
+                                <div style="text-align: center; padding: 16px; background: rgba(99, 102, 241, 0.1); border-radius: 8px; border: 2px solid rgba(99, 102, 241, 0.2);">
+                                    <p style="font-size: 13px; color: #6b7280; margin-bottom: 10px; font-weight: 600;">الإجمالي</p>
+                                    <p class="kpi-value" id="total-ptw-count" aria-live="polite" style="font-size: 32px; font-weight: bold; color: #6366f1; margin: 0; line-height: 1.2;">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card kpi-primary" role="article">
+                        <div class="kpi-icon" aria-hidden="true">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3 class="kpi-label">معدل الامتثال</h3>
+                            <p class="kpi-value" id="compliance-rate" aria-live="polite">0%</p>
+                            <p class="kpi-description">شهري</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card kpi-purple" role="article">
+                        <div class="kpi-icon" aria-hidden="true">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3 class="kpi-label">عدد ساعات العمل</h3>
+                            <p class="kpi-value" id="total-work-hours" aria-live="polite">0</p>
+                            <p class="kpi-description">ساعة عمل</p>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card kpi-success" role="article">
+                        <div class="kpi-icon" aria-hidden="true">
+                            <i class="fas fa-calendar-times"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3 class="kpi-label">إجمالي الأيام منذ آخر حادث</h3>
+                            <p class="kpi-value" id="days-without-injury" aria-live="polite">0</p>
+                            <p class="kpi-description">يوم</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- مؤشرات السلامة (Safety Metrics) -->
+                <div class="content-card mt-6">
+                    <div class="card-header">
+                        <h2 class="card-title">
+                            <i class="fas fa-chart-line ml-2"></i>
+                            مؤشرات السلامة المهنية (Safety Metrics)
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <!-- LTI - Lost Time Injury -->
+                            <div class="kpi-card kpi-danger" style="flex-direction: column; align-items: flex-start; padding: 1rem;">
+                                <div class="flex items-center justify-between mb-2" style="width: 100%;">
+                                    <div class="text-red-600 text-2xl">
+                                        <i class="fas fa-user-injured"></i>
+                                    </div>
+                                    <span class="text-xs font-semibold text-red-700 bg-red-200 px-2 py-1 rounded">LTI</span>
+                                </div>
+                                <h3 class="text-sm font-semibold text-gray-700 mb-1">Lost Time Injury</h3>
+                                <p class="text-2xl font-bold text-red-600" id="lti-value">0</p>
+                                <p class="text-xs text-gray-600 mt-1">إصابات فقدان وقت العمل</p>
+                            </div>
+
+                            <!-- TIR - Total Injury Rate -->
+                            <div class="kpi-card kpi-warning" style="flex-direction: column; align-items: flex-start; padding: 1rem;">
+                                <div class="flex items-center justify-between mb-2" style="width: 100%;">
+                                    <div class="text-orange-600 text-2xl">
+                                        <i class="fas fa-chart-bar"></i>
+                                    </div>
+                                    <span class="text-xs font-semibold text-orange-700 bg-orange-200 px-2 py-1 rounded">TIR</span>
+                                </div>
+                                <h3 class="text-sm font-semibold text-gray-700 mb-1">Total Injury Rate</h3>
+                                <p class="text-2xl font-bold text-orange-600" id="tir-value">0</p>
+                                <p class="text-xs text-gray-600 mt-1">معدل الإصابات الإجمالي</p>
+                            </div>
+
+                            <!-- FA - Frequency Rate -->
+                            <div class="kpi-card kpi-info" style="flex-direction: column; align-items: flex-start; padding: 1rem;">
+                                <div class="flex items-center justify-between mb-2" style="width: 100%;">
+                                    <div class="text-blue-600 text-2xl">
+                                        <i class="fas fa-sync-alt"></i>
+                                    </div>
+                                    <span class="text-xs font-semibold text-blue-700 bg-blue-200 px-2 py-1 rounded">FA</span>
+                                </div>
+                                <h3 class="text-sm font-semibold text-gray-700 mb-1">Frequency Rate</h3>
+                                <p class="text-2xl font-bold text-blue-600" id="fa-value">0.00</p>
+                                <p class="text-xs text-gray-600 mt-1">معدل التكرار (لكل مليون ساعة)</p>
+                            </div>
+
+                            <!-- TRIR - Total Recordable Injury Rate -->
+                            <div class="kpi-card kpi-purple" style="flex-direction: column; align-items: flex-start; padding: 1rem;">
+                                <div class="flex items-center justify-between mb-2" style="width: 100%;">
+                                    <div class="text-purple-600 text-2xl">
+                                        <i class="fas fa-clipboard-check"></i>
+                                    </div>
+                                    <span class="text-xs font-semibold text-purple-700 bg-purple-200 px-2 py-1 rounded">TRIR</span>
+                                </div>
+                                <h3 class="text-sm font-semibold text-gray-700 mb-1">Total Recordable Injury Rate</h3>
+                                <p class="text-2xl font-bold text-purple-600" id="trir-value">0.00</p>
+                                <p class="text-xs text-gray-600 mt-1">معدل الإصابات القابلة للتسجيل</p>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                            <p class="text-xs text-gray-600">
+                                <i class="fas fa-info-circle ml-1 text-blue-600"></i>
+                                <strong>ملاحظة:</strong> يتم حساب المؤشرات بناءً على عدد الحوادث المسجلة وإجمالي ساعات العمل. 
+                                يمكن تحديث إجمالي ساعات العمل من إعدادات النظام.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="content-grid">
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <i class="fas fa-clock ml-2"></i>
+                                الأنشطة الأخيرة
+                            </h2>
+                        </div>
+                        <div class="card-body">
+                            <div id="recent-activities" class="activity-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-inbox text-4xl text-gray-300 mb-4"></i>
+                                    <p class="text-gray-500">لا توجد أنشطة حديثة</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <i class="fas fa-tasks ml-2"></i>
+                                مهامي
+                            </h2>
+                            <a href="#user-tasks" class="text-sm text-blue-600 hover:text-blue-800" style="text-decoration: none;">
+                                عرض الكل <i class="fas fa-arrow-left mr-1"></i>
+                            </a>
+                        </div>
+                        <div class="card-body">
+                            <div id="user-tasks-widget" class="activity-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-tasks text-4xl text-gray-300 mb-4"></i>
+                                    <p class="text-gray-500">لا توجد مهام</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <i class="fas fa-chart-line ml-2"></i>
+                                الإحصائيات السريعة
+                            </h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-label">حوادث هذا الأسبوع</span>
+                                    <span class="stat-value" id="week-incidents">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">تصاريح مفتوحة</span>
+                                    <span class="stat-value" id="open-ptw">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">تدريبات مكتملة</span>
+                                    <span class="stat-value" id="completed-training">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">أيام بدون حوادث</span>
+                                    <span class="stat-value" id="days-without-incident">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Employee Report Widget -->
+                    <div id="employee-report-widget" class="mt-6"></div>
+                    
+                    <!-- Reports Widget -->
+                    <div id="dashboard-reports-widget" class="mt-6"></div>
+                    
+                    <!-- Charts Section -->
+                    <div id="dashboard-charts" class="mt-6"></div>
+                </div>
+            </section>
+
+            <!-- Other Sections (will be added dynamically) -->
+            <section id="users-section" class="section" role="region" aria-label="قسم المستخدمين"></section>
+            
+            <!-- User Tasks Section -->
+            <section id="user-tasks-section" class="section" role="region" aria-label="قسم مهام المستخدمين"></section>
+            <section id="employees-section" class="section" role="region" aria-label="قسم قاعدة بيانات الموظفين"></section>
+            <section id="incidents-section" class="section" role="region" aria-label="قسم الحوادث"></section>
+            <section id="nearmiss-section" class="section" role="region" aria-label="قسم الحوادث الوشيكة"></section>
+            <section id="ptw-section" class="section" role="region" aria-label="قسم تصاريح العمل"></section>
+            <section id="training-section" class="section" role="region" aria-label="قسم التدريب"></section>
+            <section id="clinic-section" class="section" role="region" aria-label="قسم العيادة الطبية"></section>
+            <section id="fire-equipment-section" class="section" role="region" aria-label="قسم فحص معدات الحريق"></section>
+            <section id="periodic-inspections-section" class="section" role="region" aria-label="قسم الفحوصات الدورية"></section>
+            <section id="ppe-section" class="section" role="region" aria-label="قسم مهمات الوقاية الشخصية"></section>
+            <section id="violations-section" class="section" role="region" aria-label="قسم المخالفات"></section>
+            <section id="contractors-section" class="section" role="region" aria-label="قسم المقاولين"></section>
+            <section id="behavior-monitoring-section" class="section" role="region" aria-label="قسم مراقبة التصرفات"></section>
+            <section id="chemical-safety-section" class="section" role="region" aria-label="قسم المواد الكيميائية"></section>
+            <section id="daily-observations-section" class="section" role="region" aria-label="قسم الملاحظات اليومية"></section>
+            <section id="iso-section" class="section" role="region" aria-label="قسم نظام ISO"></section>
+            <section id="emergency-section" class="section" role="region" aria-label="قسم تنبيهات الطوارئ"></section>
+            <section id="risk-assessment-section" class="section" role="region" aria-label="قسم تقييم المخاطر"></section>
+            <section id="sop-jha-section" class="section" role="region" aria-label="قسم تعليمات السلامة SOP-JHA"></section>
+            <section id="legal-documents-section" class="section" role="region" aria-label="قسم المستندات القانونية"></section>
+            <section id="sustainability-section" class="section" role="region" aria-label="قسم الاستدامة البيئية"></section>
+            <section id="safety-budget-section" class="section" role="region" aria-label="قسم ميزانية السلامة وتتبع الإنفاق"></section>
+            <section id="safety-performance-kpis-section" class="section" role="region" aria-label="قسم مؤشرات الأداء لإدارة السلامة"></section>
+            <section id="safety-health-management-section" class="section" role="region" aria-label="قسم إدارة السلامة والصحة"></section>
+            <section id="action-tracking-section" class="section" role="region" aria-label="قسم سجل متابعة الإجراءات"></section>
+            <section id="ai-assistant-section" class="section" role="region" aria-label="قسم مساعد الذكاء الاصطناعي"></section>
+            <!-- Settings Section -->
+            <section id="settings-section" class="section" role="region" aria-label="قسم الإعدادات">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-cog ml-2"></i>
+                        الإعدادات
+                    </h2>
+                </div>
+                
+                <div class="settings-container">
+                    <!-- Update Management Section (Admin Only) -->
+                    <div id="update-management-section" class="settings-group" style="display: none;">
+                        <div class="settings-group-header">
+                            <h3 class="settings-group-title">
+                                <i class="fas fa-sync-alt ml-2"></i>
+                                إدارة التحديثات الديناميكية
+                            </h3>
+                            <p class="settings-group-subtitle">
+                                إدارة تحديثات التطبيق والموديولات بدون إعادة نشر
+                            </p>
+                        </div>
+                        
+                        <div class="settings-group-content">
+                            <!-- Update Info Card -->
+                            <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6">
+                                <h4 class="text-lg font-semibold mb-4 flex items-center">
+                                    <i class="fas fa-info-circle ml-2 text-blue-600"></i>
+                                    معلومات التحديثات
+                                </h4>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div class="bg-gray-50 dark:bg-gray-700 rounded p-4">
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">الإصدار الحالي</p>
+                                        <p class="text-xl font-bold" id="current-version">1.0.0</p>
+                                    </div>
+                                    <div class="bg-gray-50 dark:bg-gray-700 rounded p-4">
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">التحديثات المعلقة</p>
+                                        <p class="text-xl font-bold" id="pending-updates-count">0</p>
+                                    </div>
+                                    <div class="bg-gray-50 dark:bg-gray-700 rounded p-4">
+                                        <p class="text-sm text-gray-600 dark:text-gray-400">آخر فحص</p>
+                                        <p class="text-sm" id="last-check-time">-</p>
+                                    </div>
+                                </div>
+                                <div class="mt-4 flex gap-2">
+                                    <button id="check-updates-btn" class="btn btn-primary">
+                                        <i class="fas fa-search ml-2"></i>
+                                        فحص التحديثات
+                                    </button>
+                                    <button id="apply-all-updates-btn" class="btn btn-success" style="display: none;">
+                                        <i class="fas fa-download ml-2"></i>
+                                        تطبيق جميع التحديثات
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Upload Update Form -->
+                            <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6">
+                                <h4 class="text-lg font-semibold mb-4 flex items-center">
+                                    <i class="fas fa-upload ml-2 text-green-600"></i>
+                                    رفع تحديث جديد
+                                </h4>
+                                <form id="upload-update-form" class="space-y-4">
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">اسم التحديث *</label>
+                                            <input type="text" id="update-name" class="form-input" required>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">الإصدار *</label>
+                                            <input type="text" id="update-version" class="form-input" placeholder="1.0.1" required>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">الوصف</label>
+                                        <textarea id="update-description" class="form-textarea" rows="3"></textarea>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">نوع التحديث *</label>
+                                            <select id="update-type" class="form-select" required>
+                                                <option value="module">موديول</option>
+                                                <option value="style">أنماط</option>
+                                                <option value="config">إعدادات</option>
+                                                <option value="full">تحديث كامل</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">الإجراء</label>
+                                            <select id="update-action" class="form-select">
+                                                <option value="update">تحديث</option>
+                                                <option value="add">إضافة</option>
+                                                <option value="remove">حذف</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2">الأهمية</label>
+                                            <select id="update-priority" class="form-select">
+                                                <option value="normal">عادي</option>
+                                                <option value="critical">حرج</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div id="module-fields">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-sm font-medium mb-2">اسم الموديول</label>
+                                                <input type="text" id="module-name" class="form-input">
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-medium mb-2">مسار الموديول</label>
+                                                <input type="text" id="module-path" class="form-input" placeholder="js/modules/example.js">
+                                            </div>
+                                        </div>
+                                        <div class="mt-4">
+                                            <label class="block text-sm font-medium mb-2">كود الموديول</label>
+                                            <textarea id="module-code" class="form-textarea font-mono text-sm" rows="10" placeholder="// كود الموديول هنا"></textarea>
+                                        </div>
+                                    </div>
+                                    <div id="style-fields" style="display: none;">
+                                        <label class="block text-sm font-medium mb-2">كود الأنماط (CSS)</label>
+                                        <textarea id="update-styles" class="form-textarea font-mono text-sm" rows="10" placeholder="/* CSS code here */"></textarea>
+                                    </div>
+                                    <div class="flex items-center gap-4">
+                                        <label class="flex items-center">
+                                            <input type="checkbox" id="requires-approval" class="form-checkbox">
+                                            <span class="mr-2">يتطلب موافقة مدير النظام</span>
+                                        </label>
+                                        <label class="flex items-center">
+                                            <input type="checkbox" id="is-structural-change" class="form-checkbox">
+                                            <span class="mr-2">تغيير جذري في البنية</span>
+                                        </label>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-upload ml-2"></i>
+                                            رفع التحديث
+                                        </button>
+                                        <button type="reset" class="btn btn-secondary">
+                                            <i class="fas fa-redo ml-2"></i>
+                                            إعادة تعيين
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            
+                            <!-- Pending Updates List -->
+                            <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6 mb-6">
+                                <h4 class="text-lg font-semibold mb-4 flex items-center">
+                                    <i class="fas fa-clock ml-2 text-orange-600"></i>
+                                    التحديثات المعلقة
+                                </h4>
+                                <div id="pending-updates-list" class="space-y-3">
+                                    <p class="text-gray-500 text-center py-4">لا توجد تحديثات معلقة</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Update Logs -->
+                            <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                                <h4 class="text-lg font-semibold mb-4 flex items-center">
+                                    <i class="fas fa-history ml-2 text-purple-600"></i>
+                                    سجل التحديثات
+                                </h4>
+                                <div class="mb-4">
+                                    <input type="text" id="logs-search" class="form-input" placeholder="بحث في السجل...">
+                                </div>
+                                <div id="update-logs-list" class="space-y-2 max-h-96 overflow-y-auto">
+                                    <p class="text-gray-500 text-center py-4">لا توجد سجلات</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Regular Settings (for all users) -->
+                    <div class="settings-group">
+                        <div class="settings-group-header">
+                            <h3 class="settings-group-title">
+                                <i class="fas fa-user-cog ml-2"></i>
+                                إعدادات المستخدم
+                            </h3>
+                            <p class="settings-group-subtitle">
+                                تخصيص إعداداتك الشخصية
+                            </p>
+                        </div>
+                        <div class="settings-group-content">
+                            <p class="text-gray-600 dark:text-gray-400">إعدادات المستخدم ستضاف هنا...</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</div>
+
+    <!-- Notification Container -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- Loading Overlay (مخفي - التحميل في الخلفية) -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none !important; visibility: hidden;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin text-4xl text-blue-600"></i>
+            <p class="mt-4 text-gray-600 loading-message">جاري تحميل النظام...</p>
+            <!-- Progress bar will be added dynamically -->
+        </div>
+    </div>
+
+    <!-- User AI Assistant Chat Button -->
+    <button id="user-ai-assistant-btn" class="user-ai-assistant-btn" aria-label="مساعد النظام" title="مساعد النظام">
+        <i class="fas fa-robot"></i>
+        <span class="user-ai-assistant-badge" id="user-ai-assistant-badge" style="display: none;">!</span>
+    </button>
+
+    <!-- User AI Assistant Chat Window -->
+    <div id="user-ai-assistant-chat" class="user-ai-assistant-chat" style="display: none;">
+        <div class="user-ai-assistant-header">
+            <div class="user-ai-assistant-header-content">
+                <i class="fas fa-robot ml-2"></i>
+                <div>
+                    <h3>مساعد النظام</h3>
+                    <p class="text-xs text-gray-500">System Assistant</p>
+                </div>
+            </div>
+            <div class="user-ai-assistant-header-actions">
+                <button id="user-ai-assistant-clear" class="user-ai-assistant-header-btn" aria-label="مسح المحادثة" title="مسح المحادثة">
+                    <i class="fas fa-trash-alt"></i>
+                </button>
+                <button id="user-ai-assistant-close" class="user-ai-assistant-close" aria-label="إغلاق">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="user-ai-assistant-messages" id="user-ai-assistant-messages">
+            <div class="user-ai-message user-ai-message-assistant">
+                <div class="user-ai-message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="user-ai-message-content">
+                    <p>مرحباً! أنا مساعد النظام. كيف يمكنني مساعدتك اليوم؟</p>
+                    <p class="text-xs text-gray-500 mt-1">Hello! I'm the System Assistant. How can I help you today?</p>
+                </div>
+            </div>
+        </div>
+        <div class="user-ai-assistant-input-container">
+            <div class="user-ai-assistant-quick-actions" id="user-ai-assistant-quick-actions">
+                <button class="user-ai-quick-action-btn" data-action="how-to-report-incident">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>كيف أسجل حادث؟</span>
+                </button>
+                <button class="user-ai-quick-action-btn" data-action="training-reports">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>تقارير التدريب</span>
+                </button>
+                <button class="user-ai-quick-action-btn" data-action="budget-status">
+                    <i class="fas fa-wallet"></i>
+                    <span>حالة الميزانية</span>
+                </button>
+                <button class="user-ai-quick-action-btn" data-action="expired-permits">
+                    <i class="fas fa-id-card"></i>
+                    <span>تصاريح منتهية</span>
+                </button>
+            </div>
+            <div class="user-ai-assistant-input-wrapper">
+                <input 
+                    type="text" 
+                    id="user-ai-assistant-input" 
+                    class="user-ai-assistant-input" 
+                    placeholder="اكتب سؤالك هنا... / Type your question here..."
+                    autocomplete="off"
+                >
+                <button id="user-ai-assistant-send" class="user-ai-assistant-send" aria-label="إرسال">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- 🚀 PERFORMANCE OPTIMIZATION: Enhanced Loading System -->
+    <!-- تحميل النظام المحسن أولاً لتسريع بدء التطبيق -->
+    
+    <!-- Enhanced Loader - شاشة التحميل المحسنة (يجب أن تُحمّل أولاً) -->
+    <script src="js/modules/enhanced-loader.js"></script>
+    
+    <!-- Lazy Loader - نظام التحميل الديناميكي -->
+    <script src="js/modules/lazy-loader.js"></script>
+    
+    <!-- Main App - Refactored Modules -->
+    <!-- 1. Utils and Constants (must be loaded first) -->
+    <script src="js/modules/app-utils.js" defer></script>
+    
+    <!-- 1.5 Sync Improvements (loaded before services) -->
+    <script src="js/modules/sync-improvements.js" defer></script>
+    
+    <!-- 1.6 Real-Time Sync Manager (Live Data Updates) -->
+    <script src="js/modules/realtime-sync-manager.js" defer></script>
+    
+    <!-- 2. Services (Data fetching, Google Integration, etc.) -->
+    <!-- CRITICAL: DataManager is defined here and must be loaded before login-init-fixed.js -->
+    <!-- Load individual service modules first (they expose themselves to window) -->
+    <script src="js/modules/services/data-manager.js" defer></script>
+    <script src="js/modules/services/periodic-inspection-store.js" defer></script>
+    <script src="js/modules/services/approval-circuits.js" defer></script>
+    <script src="js/modules/services/audit-log.js" defer></script>
+    <script src="js/modules/services/user-activity-log.js" defer></script>
+    <script src="js/modules/services/cloud-storage-integration.js" defer></script>
+    <script src="js/modules/services/workflow.js" defer></script>
+    <script src="js/modules/services/google-integration.js" defer></script>
+    <script src="js/modules/services/ai-assistant.js" defer></script>
+    <!-- Main services loader (ensures all services are available and adds helper functions) -->
+    <script src="js/modules/app-services.js" defer></script>
+    
+    <!-- 3. UI (UI rendering and DOM manipulation) -->
+    <script src="js/modules/app-ui.js" defer></script>
+    
+    <!-- 4. Modules (Auth, Dashboard, Users, etc.) -->
+    <!-- CRITICAL: Auth is defined here and must be loaded before login-init-fixed.js -->
+    <!-- تم تقسيم الملف لتحسين الأداء -->
+    <!-- تحميل Auth و Dashboard من ملفات منفصلة أولاً -->
+    <script src="js/modules/auth.js" defer></script>
+    <script src="js/modules/dashboard.js" defer></script>
+    <!-- تحميل باقي الموديولات من الملفات المقسمة -->
+    <!-- تم تقسيم app-modules.js إلى 31 ملف منفصل لتحسين الأداء والصيانة -->
+    <script src="js/modules/modules-loader.js" defer></script>
+    
+    <!-- 5. Events (Event listeners and initialization) -->
+    <script src="js/modules/app-events.js" defer></script>
+    
+    <!-- Login Init - تحميل مباشر -->
+    <script src="login-init-fixed.js" defer></script>
+    
+    <!-- App Bootstrap - نظام بدء التطبيق (يدير عملية التحميل) -->
+    <!-- يجب تحميله بعد جميع الملفات الأخرى لضمان تحميل DataManager و Auth -->
+    <script src="js/app-bootstrap.js" defer></script>
+    
+    <!-- Dynamic Update System -->
+    <script src="js/modules/dynamic-module-loader.js" defer></script>
+    <script src="js/modules/update-manager.js" defer></script>
+    <script src="js/modules/update-settings-ui.js" defer></script>
+    <script src="js/modules/backup-ui.js" defer></script>
+    
+    <!-- Original app.js تم حذفه بعد التقسيم - تم استبداله بالملفات المقسمة -->
+    
+    <!-- Service Worker Registration -->
+    <script>
+        // تسجيل Service Worker للتخزين المؤقت وتحسين الأداء
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', async () => {
+                // تحديد المسار الصحيح لـ Service Worker تلقائياً
+                const currentPath = window.location.pathname;
+                let swPath;
+                
+                // إذا كان المسار الحالي يحتوي على /Frontend/، استخدمه
+                if (currentPath.includes('/Frontend/')) {
+                    swPath = '/Frontend/service-worker.js';
+                } 
+                // إذا كان في الجذر، استخدم المسار النسبي
+                else {
+                    swPath = '/service-worker.js';
+                }
+                
+                console.log('📍 المسار الحالي:', currentPath);
+                console.log('🔧 مسار Service Worker:', swPath);
+                
+                // محاولة التسجيل بالمسار المحدد
+                try {
+                    const registration = await navigator.serviceWorker.register(swPath);
+                    console.log('✅ Service Worker مسجل بنجاح:', registration.scope);
+                    
+                    // التحقق من التحديثات
+                    registration.addEventListener('updatefound', () => {
+                        const newWorker = registration.installing;
+                        console.log('🔄 يوجد تحديث جديد للـ Service Worker');
+                        
+                        newWorker.addEventListener('statechange', () => {
+                            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                console.log('✨ تحديث جديد متاح! سيتم تطبيقه عند إعادة تحميل الصفحة.');
+                                
+                                // يمكن إضافة إشعار للمستخدم هنا
+                                if (window.Notification && typeof window.Notification.info === 'function') {
+                                    window.Notification.info('يوجد تحديث جديد! يُرجى إعادة تحميل الصفحة.');
+                                }
+                            }
+                        });
+                    });
+                } catch (error) {
+                    console.warn('⚠️ فشل تسجيل Service Worker:', error);
+                    console.warn('💡 تفاصيل الخطأ:', {
+                        message: error.message,
+                        path: swPath,
+                        location: window.location.href
+                    });
+                    
+                    // محاولة بديلة بالمسار الآخر
+                    const altPath = swPath === '/service-worker.js' 
+                        ? '/Frontend/service-worker.js' 
+                        : '/service-worker.js';
+                    
+                    console.log('🔄 محاولة مسار بديل:', altPath);
+                    
+                    try {
+                        const registration = await navigator.serviceWorker.register(altPath);
+                        console.log('✅ نجح التسجيل بالمسار البديل:', registration.scope);
+                    } catch (altError) {
+                        console.error('❌ فشلت جميع محاولات تسجيل Service Worker');
+                        console.error('💡 تلميح: تحقق من أن ملف service-worker.js موجود ويتم تقديمه بـ MIME type صحيح');
+                    }
+                }
+            });
+        } else {
+            console.warn('⚠️ Service Worker غير مدعوم في هذا المتصفح');
+        }
+    </script>
+    
+    <!-- Initialize Update System -->
+    <script>
+        // تهيئة نظام التحديثات بعد تحميل الصفحة
+        window.addEventListener('app:ready', async () => {
+            console.log('📱 التطبيق جاهز - تهيئة الأنظمة الإضافية...');
+            
+            // تهيئة نظام التحديثات
+            if (typeof UpdateManager !== 'undefined') {
+                await UpdateManager.init();
+            }
+            
+            // تهيئة واجهة الإعدادات عند فتح قسم الإعدادات
+            const settingsNav = document.querySelector('a[data-section="settings"]');
+            if (settingsNav) {
+                settingsNav.addEventListener('click', () => {
+                    setTimeout(() => {
+                        if (typeof UpdateSettingsUI !== 'undefined') {
+                            UpdateSettingsUI.init();
+                        }
+                        if (typeof BackupUI !== 'undefined') {
+                            BackupUI.init();
+                        }
+                    }, 500);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

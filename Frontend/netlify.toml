@@ -1,0 +1,102 @@
+[build]
+  # مجلد البناء (لا حاجة له في حالة Static Site)
+  publish = "."
+
+[build.environment]
+  # إعدادات البيئة
+  NODE_VERSION = "18"
+
+# إعدادات Rerouting لـ SPA
+# ⚠️ استثناء: لا تعيد توجيه ملفات Service Worker وملفات JS
+[[redirects]]
+  from = "/Frontend/service-worker.js"
+  to = "/Frontend/service-worker.js"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  # استثناء الملفات الثابتة من إعادة التوجيه
+  conditions = {Cookie = "!"}  # سيتم تطبيقه على المسارات التي لا تحتوي على ملفات فعلية
+
+# إعدادات Header للأمان
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"
+
+# إعدادات خاصة لـ Service Worker
+[[headers]]
+  for = "/Frontend/service-worker.js"
+  [headers.values]
+    Content-Type = "application/javascript; charset=utf-8"
+    Service-Worker-Allowed = "/Frontend/"
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# إعدادات Caching للملفات الثابتة
+[[headers]]
+  for = "/styles.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# CORS Headers - محسّن للأمان
+# ⚠️ تحذير أمني: CORS مفتوح (*) يسمح لأي موقع بالوصول
+# في الإنتاج، يجب تقييد CORS على النطاق الفعلي فقط
+# 
+# للتطبيق في الإنتاج:
+# 1. استبدل "*" بنطاقك الفعلي في السطر التالي
+# 2. أو أضف قائمة بالنطاقات المسموحة
+#
+# مثال للإنتاج:
+# Access-Control-Allow-Origin = "https://yourdomain.com"
+# أو للنطاقات المتعددة (يتطلب معالجة ديناميكية في الكود):
+# Access-Control-Allow-Origin = "https://yourdomain.com https://www.yourdomain.com"
+#
+# ملاحظة: CORS مفتوح قد يكون مطلوباً لـ Google Apps Script في التطوير
+# لكن في الإنتاج يجب تقييده دائماً
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # ⚠️ في الإنتاج: استبدل "*" بنطاقك الفعلي
+    # للبحث والاستبدال: Access-Control-Allow-Origin = "*"
+    # استبدل بـ: Access-Control-Allow-Origin = "https://yourdomain.com"
+    Access-Control-Allow-Origin = "*"
+    Access-Control-Allow-Methods = "GET, POST, OPTIONS"
+    Access-Control-Allow-Headers = "Content-Type, Authorization, X-CSRF-Token"
+    Access-Control-Max-Age = "3600"
+    Access-Control-Allow-Credentials = "false"
+    
+    # إضافة HSTS للأمان
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+
